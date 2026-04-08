@@ -48,12 +48,9 @@ public class InMemoryTodoService : ITodoService
     public Task<bool> MarkCompleteAsync(int id)  // Incomplete / buggy stub
     {
         // TODO: Implement properly - set IsCompleted and CompletedAt
-        // Current version has a bug with null handling
         var item = _todos.FirstOrDefault(t => t.Id == id);
         if (item == null) return Task.FromResult(false);
 
-        item.IsCompleted = true;
-        // Missing: item.CompletedAt = DateTime.UtcNow;
         return Task.FromResult(true);
     }
 }
